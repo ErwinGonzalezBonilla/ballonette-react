@@ -17,10 +17,12 @@ function Cabecera() {
   const barraRef = useRef(null)
 
   useGSAP(() => {
+    // Sin "end": la clase se mantiene hasta volver arriba del todo
+    const cabecera = cabeceraRef.current
     ScrollTrigger.create({
       start: () => barraRef.current?.offsetHeight || 44,
-      end: "max",
-      toggleClass: { targets: cabeceraRef.current, className: "compacta" },
+      onEnter: () => cabecera.classList.add("compacta"),
+      onLeaveBack: () => cabecera.classList.remove("compacta"),
     })
   })
 

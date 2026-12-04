@@ -141,9 +141,9 @@ section{position:relative;padding:clamp(5rem,10vw,8rem) 0}
 .globo svg{display:block;width:100%;height:auto;overflow:visible}
 .globo--1{width:92px;right:4%;top:9%;opacity:.5}
 .globo--2{width:62px;right:21%;bottom:9%;opacity:.42}
-.globo--3{width:44px;left:53%;top:13%;opacity:.28}
+.globo--3{width:44px;left:57%;top:15%;opacity:.3}
 .globo--4{width:56px;right:3%;top:56%;opacity:.5}
-.globo--5{width:72px;left:46%;bottom:5%;opacity:.32}
+.globo--5{width:66px;left:57.5%;bottom:3%;opacity:.32}
 
 /* ---------- Servicios (tarjetas) ---------- */
 .servicios{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.3rem}
