@@ -1,6 +1,10 @@
+import { useRef } from "react"
+import { useRevelarSeccion } from "../../animacion/useRevelarSeccion"
 function Nosotros() {
+  const seccionRef = useRef(null)
+  useRevelarSeccion(seccionRef)
   return (
-    <section className="clara rosada" id="nosotros">
+    <section ref={seccionRef} className="clara rosada" id="nosotros">
       <div className="contenedor bio">
         <img src="/assets/web/katherine.webp" alt="Katherine Gonzalez, fundadora de Ballonette Eventos" loading="lazy" />
         <div className="bio__txt">

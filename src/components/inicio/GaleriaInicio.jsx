@@ -1,7 +1,9 @@
+import { useRef } from "react"
 import rosaDorado from "../../assets/images/destacadas/rosa-dorado-40.webp"
 import babyAzul from "../../assets/images/destacadas/babyshower-azul.webp"
 import arcoRojo from "../../assets/images/destacadas/arco-rojo-cumple.webp"
 import corazones from "../../assets/images/destacadas/corazones-sorpresa.webp"
+import { useRevelarSeccion } from "../../animacion/useRevelarSeccion"
 
 // Tres columnas con fotos completas (sin recortes).
 // El orden está pensado para que las columnas terminen a la misma altura.
@@ -26,8 +28,10 @@ const COLUMNAS = [
 ]
 
 function GaleriaInicio() {
+  const seccionRef = useRef(null)
+  useRevelarSeccion(seccionRef)
   return (
-    <section id="galeria">
+    <section ref={seccionRef} id="galeria">
       <div className="contenedor">
         <div className="cabecera">
           <div><span className="kicker">Nuestros montajes</span><h2 className="h-xl">Galería</h2></div>

@@ -1,9 +1,13 @@
+import { useRef } from "react"
 import { WHATSAPP } from "./datos"
 import { openBalloonBot } from "../../utils/balloonbot"
+import { useRevelarSeccion } from "../../animacion/useRevelarSeccion"
 
 function Contacto() {
+  const seccionRef = useRef(null)
+  useRevelarSeccion(seccionRef)
   return (
-    <section id="contacto">
+    <section ref={seccionRef} id="contacto">
       <div className="contenedor contacto">
         <div>
           <span className="kicker">Reserva tu fecha</span>

@@ -60,7 +60,8 @@ section{position:relative;padding:clamp(5rem,10vw,8rem) 0}
 .clara{background:var(--claro-fondo);color:var(--claro-texto)}
 .carbon{background:var(--carbon)}
 .kicker{display:inline-flex;align-items:center;gap:.8rem;font-size:.78rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--oro);margin-bottom:1.1rem}
-.kicker::before{content:"";width:34px;height:2px;background:currentColor}
+.kicker{--linea:1}
+.kicker::before{content:"";width:34px;height:2px;background:currentColor;transform:scaleX(var(--linea));transform-origin:left}
 .clara .kicker{color:var(--oro-osc)}
 .h-xl{font-family:var(--titulo);font-weight:600;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(3rem,7vw,6.4rem);line-height:.95;margin:0}
 .cabecera{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap;margin-bottom:clamp(2.5rem,5vw,3.75rem)}
