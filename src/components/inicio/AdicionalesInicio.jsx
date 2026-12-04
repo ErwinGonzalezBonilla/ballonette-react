@@ -9,7 +9,7 @@ const ADICIONALES = [
 
 function AdicionalesInicio() {
   const seccionRef = useRef(null)
-  useRevelarSeccion(seccionRef)
+  useRevelarSeccion(seccionRef, { elementos: ".adicional" })
   return (
     <section ref={seccionRef} className="carbon" id="adicionales">
       <div className="contenedor">

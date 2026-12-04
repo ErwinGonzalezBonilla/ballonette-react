@@ -16,7 +16,7 @@ const ESTILOS = [
 
 function Tamanos() {
   const seccionRef = useRef(null)
-  useRevelarSeccion(seccionRef)
+  useRevelarSeccion(seccionRef, { elementos: ".tamanos-estilos, .tamano" })
   const [estilo, setEstilo] = useState(ESTILOS[0].id)
 
   return (

@@ -13,7 +13,7 @@ const SERVICIOS = [
 
 function ServiciosInicio() {
   const seccionRef = useRef(null)
-  useRevelarSeccion(seccionRef)
+  useRevelarSeccion(seccionRef, { elementos: ".servicio" })
   return (
     <section ref={seccionRef} id="servicios">
       <div className="contenedor">

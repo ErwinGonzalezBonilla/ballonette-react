@@ -8,7 +8,7 @@ const PASOS = [
 
 function ComoFunciona() {
   const seccionRef = useRef(null)
-  useRevelarSeccion(seccionRef)
+  useRevelarSeccion(seccionRef, { elementos: ".paso" })
   return (
     <section ref={seccionRef} className="carbon" id="como-funciona">
       <div className="contenedor">

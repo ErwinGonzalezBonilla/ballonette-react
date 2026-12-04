@@ -1,8 +1,28 @@
 import { useRef } from "react"
 import { useRevelarSeccion } from "../../animacion/useRevelarSeccion"
+import { gsap } from "../../animacion/gsap"
 function Nosotros() {
   const seccionRef = useRef(null)
-  useRevelarSeccion(seccionRef)
+  useRevelarSeccion(seccionRef, {
+    elementos: ".bio__txt > :not(.kicker):not(.h-xl)",
+    extra: (q, { escritorio }) => {
+      const foto = q(".bio img")[0]
+      gsap.from(foto, {
+        clipPath: "inset(0% 0% 100% 0% round 6px)",
+        duration: 1.6,
+        ease: "power4.inOut",
+        clearProps: "clipPath",
+        scrollTrigger: { trigger: foto, start: "top 85%", once: true },
+      })
+      if (escritorio) {
+        gsap.fromTo(foto, { yPercent: 6 }, {
+          yPercent: -6,
+          ease: "none",
+          scrollTrigger: { trigger: q(".bio")[0], start: "top bottom", end: "bottom top", scrub: 0.8 },
+        })
+      }
+    },
+  })
   return (
     <section ref={seccionRef} className="clara rosada" id="nosotros">
       <div className="contenedor bio">
