@@ -1,7 +1,10 @@
+import { useRef } from "react"
 import rosaDorado from "../../assets/images/destacadas/rosa-dorado-40.webp"
 import babyAzul from "../../assets/images/destacadas/babyshower-azul.webp"
 import arcoRojo from "../../assets/images/destacadas/arco-rojo-cumple.webp"
 import corazones from "../../assets/images/destacadas/corazones-sorpresa.webp"
+import { useRevelarSeccion } from "../../animacion/useRevelarSeccion"
+import { gsap } from "../../animacion/gsap"
 
 // Tres columnas con fotos completas (sin recortes).
 // El orden está pensado para que las columnas terminen a la misma altura.
@@ -26,8 +29,20 @@ const COLUMNAS = [
 ]
 
 function GaleriaInicio() {
+  const seccionRef = useRef(null)
+  useRevelarSeccion(seccionRef, {
+    elementos: ".mosaico figure",
+    extra: (q, { escritorio }) => {
+      if (!escritorio) return
+      gsap.fromTo(q(".mosaico__col:nth-child(2)"), { y: 50 }, {
+        y: -50,
+        ease: "none",
+        scrollTrigger: { trigger: q(".mosaico")[0], start: "top bottom", end: "bottom top", scrub: 0.8 },
+      })
+    },
+  })
   return (
-    <section id="galeria">
+    <section ref={seccionRef} id="galeria">
       <div className="contenedor">
         <div className="cabecera">
           <div><span className="kicker">Nuestros montajes</span><h2 className="h-xl">Galería</h2></div>

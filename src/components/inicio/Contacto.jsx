@@ -1,9 +1,30 @@
+import { useRef } from "react"
 import { WHATSAPP } from "./datos"
 import { openBalloonBot } from "../../utils/balloonbot"
+import { useRevelarSeccion } from "../../animacion/useRevelarSeccion"
+import { gsap } from "../../animacion/gsap"
 
 function Contacto() {
+  const seccionRef = useRef(null)
+  useRevelarSeccion(seccionRef, {
+    elementos: ".contacto > div:first-child > p, .contacto__acciones > *",
+    extra: (q, { escritorio, movil }) => {
+      const chat = q(".chat-vista")[0]
+      gsap
+        .timeline({ scrollTrigger: { trigger: chat, start: "top 85%", once: true } })
+        .from(chat, { opacity: 0, y: movil ? 40 : 80, rotation: movil ? 0 : 2, duration: 1.2 })
+        .from(chat.children, { opacity: 0, y: 14, duration: 0.6, stagger: 0.28, ease: "power2.out" }, "-=0.6")
+      if (escritorio) {
+        gsap.fromTo(chat, { yPercent: 8 }, {
+          yPercent: -8,
+          ease: "none",
+          scrollTrigger: { trigger: seccionRef.current, start: "top bottom", end: "bottom top", scrub: 0.8 },
+        })
+      }
+    },
+  })
   return (
-    <section id="contacto">
+    <section ref={seccionRef} id="contacto">
       <div className="contenedor contacto">
         <div>
           <span className="kicker">Reserva tu fecha</span>

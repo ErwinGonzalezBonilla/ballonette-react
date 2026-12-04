@@ -1,3 +1,5 @@
+import { useRef } from "react"
+import { useRevelarSeccion } from "../../animacion/useRevelarSeccion"
 const PASOS = [
   { titulo: "Cuéntale tu idea a Balloonbot", texto: "Qué celebras, la fecha, la zona y los invitados. Te enseña opciones con foto al momento." },
   { titulo: "Katherine te confirma", texto: "Revisa la disponibilidad de tu fecha y te escribe para cerrar los detalles." },
@@ -5,8 +7,10 @@ const PASOS = [
 ]
 
 function ComoFunciona() {
+  const seccionRef = useRef(null)
+  useRevelarSeccion(seccionRef, { elementos: ".paso" })
   return (
-    <section className="carbon" id="como-funciona">
+    <section ref={seccionRef} className="carbon" id="como-funciona">
       <div className="contenedor">
         <div className="cabecera">
           <div><span className="kicker">Sin complicaciones</span><h2 className="h-xl">Cómo funciona</h2></div>

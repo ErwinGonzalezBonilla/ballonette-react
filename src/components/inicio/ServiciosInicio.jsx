@@ -1,6 +1,8 @@
+import { useRef } from "react"
 import safari from "../../assets/images/destacadas/babyshower-safari.webp"
 import corporativo from "../../assets/images/destacadas/corporativo-azul.webp"
 import { openBalloonBot } from "../../utils/balloonbot"
+import { useRevelarSeccion } from "../../animacion/useRevelarSeccion"
 
 const SERVICIOS = [
   { nombre: "Cumpleaños", sub: "Infantiles y adultos", texto: "Arcos y fondos de globos con cartel personalizado y luces.", foto: "/assets/images/servicios/cumpleanos.webp", alt: "Arco de globos plateados con cartel Happy Birthday", mensaje: "Quiero organizar un cumpleaños" },
@@ -10,8 +12,10 @@ const SERVICIOS = [
 ]
 
 function ServiciosInicio() {
+  const seccionRef = useRef(null)
+  useRevelarSeccion(seccionRef, { elementos: ".servicio" })
   return (
-    <section id="servicios">
+    <section ref={seccionRef} id="servicios">
       <div className="contenedor">
         <div className="cabecera">
           <div><span className="kicker">Lo que hacemos</span><h2 className="h-xl">Servicios</h2></div>
