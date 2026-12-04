@@ -49,7 +49,7 @@
 :root[data-theme="dark"]{--claro-fondo:#2B1513;--claro-texto:#F7D4CB;--claro-suave:rgba(247,212,203,.72);--linea-clara:rgba(247,212,203,.14)}
 
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 10px + env(safe-area-inset-top,0px))}
+html{scroll-padding-top:calc(var(--nav) + 10px + env(safe-area-inset-top,0px))}
 body{margin:0;background:var(--noche);color:var(--perla);font-family:var(--texto);font-size:1.0625rem;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -98,8 +98,15 @@ section{position:relative;padding:clamp(5rem,10vw,8rem) 0}
 .whatsapp:hover{background:var(--oro-claro)}
 .whatsapp svg{width:14px;height:14px;fill:currentColor}
 
+/* ---------- Cabecera fija (fuera del smooth-wrapper de ScrollSmoother) ---------- */
+.cabecera-fija{position:fixed;top:0;left:0;right:0;z-index:60;padding-top:env(safe-area-inset-top,0px);background:#000;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.cabecera-fija.compacta{transform:translateY(calc(-1 * var(--barra)))}
+/* Hueco que ocupa la cabecera fija (menú + su borde de 3px) */
+#smooth-content{padding-top:calc(var(--barra) + var(--nav) + 3px)}
+@media (prefers-reduced-motion:reduce){.cabecera-fija{transition:none}}
+
 /* ---------- Navegación ---------- */
-.nav{position:sticky;top:0;z-index:60;background:var(--carbon);border-bottom:3px solid #000;box-shadow:0 1px 0 rgba(201,161,90,.35)}
+.nav{position:relative;background:var(--carbon);border-bottom:3px solid #000;box-shadow:0 1px 0 rgba(201,161,90,.35)}
 .nav__in{position:relative;display:flex;align-items:center;gap:2rem;height:var(--nav)}
 .nav__logo img{height:46px;width:auto}
 .nav__links{display:flex;gap:1.7rem;list-style:none;margin:0 0 0 auto;padding:0}
