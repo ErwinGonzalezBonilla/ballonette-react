@@ -515,13 +515,11 @@ function BalloonBot() {
   const [paso, setPaso] = useState("nombre")
   const [historial, setHistorial] = useState([])
   const [sel, setSel] = useState(SELECCION_INICIAL)
-  const [presupuestoServidor, setPresupuestoServidor] = useState(null)
+  const [presupuesto, setPresupuesto] = useState(null)
   const [input, setInput] = useState("")
   const [pensando, setPensando] = useState(false)
   const [enviando, setEnviando] = useState(false)
   const [editando, setEditando] = useState(false)
-  // Sin paquete elegido no hay estimación (se deriva, no se guarda en un efecto)
-  const presupuesto = sel.paquete ? presupuestoServidor : null
 
   const selRef = useRef(sel)
   const pasoRef = useRef(paso)
@@ -548,26 +546,23 @@ function BalloonBot() {
   }, [])
 
   // Catálogo (precios y fotos) desde el servidor
-  const pedirCatalogo = useCallback(() => {
+  const cargarCatalogo = useCallback(() => {
+    setErrorCatalogo(false)
     fetch(`${API_URL}/catalogo`)
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((datos) => {
-        setErrorCatalogo(false)
-        setCatalogo(datos)
-      })
+      .then(setCatalogo)
       .catch(() => setErrorCatalogo(true))
   }, [])
-  const cargarCatalogo = () => {
-    setErrorCatalogo(false)
-    pedirCatalogo()
-  }
   useEffect(() => {
-    if (isOpen && !catalogo) pedirCatalogo()
-  }, [isOpen, catalogo, pedirCatalogo])
+    if (isOpen && !catalogo) cargarCatalogo()
+  }, [isOpen, catalogo, cargarCatalogo])
 
   // Presupuesto en vivo cada vez que cambia la selección
   useEffect(() => {
-    if (!sel.paquete) return
+    if (!sel.paquete) {
+      setPresupuesto(null)
+      return
+    }
     const control = new AbortController()
     fetch(`${API_URL}/presupuesto`, {
       method: "POST",
@@ -582,7 +577,7 @@ function BalloonBot() {
       signal: control.signal,
     })
       .then((r) => r.json())
-      .then(setPresupuestoServidor)
+      .then(setPresupuesto)
       .catch(() => {})
     return () => control.abort()
   }, [sel])
@@ -645,24 +640,6 @@ function BalloonBot() {
 
   /* ----- Preguntas libres y fotos: responde la IA ----- */
 
-  const aplicarPropuesta = useCallback((p) => {
-    const extras = {}
-    for (const e of p.extras || []) extras[e.id] = e.cantidad || 1
-    const nueva = {
-      ...selRef.current,
-      paquete: p.paquete_id,
-      personaje: p.personaje_impreso,
-      tematica: p.tematica || selRef.current.tematica,
-      colores: p.colores || selRef.current.colores,
-      extras,
-      pendientes: p.pendientes || [],
-    }
-    setSel(nueva)
-    selRef.current = nueva
-    const siguiente = primerPendiente(nueva)
-    if (siguiente !== pasoRef.current) irA(siguiente, nueva)
-  }, [irA])
-
   const preguntarIA = useCallback(async (texto, imagen) => {
     setPensando(true)
     const history = mensajesRef.current
@@ -697,7 +674,27 @@ function BalloonBot() {
     } finally {
       setPensando(false)
     }
-  }, [catalogo, decir, aplicarPropuesta])
+    // aplicarPropuesta se define abajo y solo usa refs
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [catalogo, decir])
+
+  const aplicarPropuesta = (p) => {
+    const extras = {}
+    for (const e of p.extras || []) extras[e.id] = e.cantidad || 1
+    const nueva = {
+      ...selRef.current,
+      paquete: p.paquete_id,
+      personaje: p.personaje_impreso,
+      tematica: p.tematica || selRef.current.tematica,
+      colores: p.colores || selRef.current.colores,
+      extras,
+      pendientes: p.pendientes || [],
+    }
+    setSel(nueva)
+    selRef.current = nueva
+    const siguiente = primerPendiente(nueva)
+    if (siguiente !== pasoRef.current) irA(siguiente, nueva)
+  }
 
   const enviarTexto = (e) => {
     e.preventDefault()
@@ -796,7 +793,7 @@ function BalloonBot() {
   const reiniciar = () => {
     setSel(SELECCION_INICIAL)
     selRef.current = SELECCION_INICIAL
-    setPresupuestoServidor(null)
+    setPresupuesto(null)
     setHistorial([])
     setEditando(false)
     referenciaRef.current = null

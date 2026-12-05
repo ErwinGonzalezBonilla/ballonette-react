@@ -1,7 +1,6 @@
 import { useLocation, useNavigate } from "react-router-dom"
 import { INSTAGRAM, SECCIONES, TIKTOK, WHATSAPP } from "./datos"
 import { irASeccion } from "./irASeccion"
-import { desplazarA } from "../../animacion/desplazar"
 import { openBalloonBot } from "../../utils/balloonbot"
 
 function Pie() {
@@ -37,7 +36,7 @@ function Pie() {
         </div>
         <div className="pie__base">
           <span>© {new Date().getFullYear()} Ballonette Eventos · Madrid</span>
-          <button type="button" onClick={() => desplazarA(0)}>Volver arriba ↑</button>
+          <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>Volver arriba ↑</button>
         </div>
       </div>
     </footer>

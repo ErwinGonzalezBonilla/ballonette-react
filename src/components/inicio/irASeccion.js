@@ -1,12 +1,10 @@
-import { desplazarA } from "../../animacion/desplazar"
-
 // Lleva a una sección de la portada, aunque estemos en otra página
 export function irASeccion(id, navigate, pathname) {
+  const desplazar = () => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
   if (pathname !== "/") {
     navigate("/")
-    // Espera a que la portada se monte antes de desplazarse
-    setTimeout(() => desplazarA(id), 200)
+    setTimeout(desplazar, 150)
   } else {
-    desplazarA(id)
+    desplazar()
   }
 }

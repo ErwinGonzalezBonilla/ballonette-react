@@ -1,30 +1,16 @@
-import { useRef, useState } from "react"
+import { useState } from "react"
 import { useLocation, useNavigate } from "react-router-dom"
 import { SECCIONES, WHATSAPP } from "./datos"
 import { IconoWhatsapp } from "./Iconos"
 import Redes from "./Redes"
 import { irASeccion } from "./irASeccion"
 import { openBalloonBot } from "../../utils/balloonbot"
-import { ScrollTrigger, useGSAP } from "../../animacion/gsap"
 
-// Barra superior negra + menú oscuro, fijos arriba (fuera del smooth-wrapper).
-// Al bajar, la barra negra se esconde y queda solo el menú.
+// Barra superior negra + menú oscuro fijo
 function Cabecera() {
   const [abierto, setAbierto] = useState(false)
   const navigate = useNavigate()
   const { pathname } = useLocation()
-  const cabeceraRef = useRef(null)
-  const barraRef = useRef(null)
-
-  useGSAP(() => {
-    // Sin "end": la clase se mantiene hasta volver arriba del todo
-    const cabecera = cabeceraRef.current
-    ScrollTrigger.create({
-      start: () => barraRef.current?.offsetHeight || 44,
-      onEnter: () => cabecera.classList.add("compacta"),
-      onLeaveBack: () => cabecera.classList.remove("compacta"),
-    })
-  })
 
   const ir = (id) => {
     setAbierto(false)
@@ -32,8 +18,8 @@ function Cabecera() {
   }
 
   return (
-    <header className="cabecera-fija" ref={cabeceraRef}>
-      <div className="barra" ref={barraRef}>
+    <>
+      <div className="barra">
         <div className="contenedor">
           <span className="barra__aviso"><b>Madrid y alrededores</b> · Montaje incluido en todos nuestros eventos</span>
           <div className="barra__der">
@@ -74,7 +60,7 @@ function Cabecera() {
           </button>
         </div>
       </nav>
-    </header>
+    </>
   )
 }
 

@@ -1,6 +1,5 @@
-import { useRef, useState } from "react"
+import { useState } from "react"
 import { openBalloonBot } from "../../utils/balloonbot"
-import { useRevelarSeccion } from "../../animacion/useRevelarSeccion"
 
 const TAMANOS = [
   { nombre: "Medio arco", meta: "Compacto", medida: "2,5 × 2 m", foto: "arco_medio", texto: "Ideal para espacios pequeños y celebraciones en casa." },
@@ -15,12 +14,10 @@ const ESTILOS = [
 ]
 
 function Tamanos() {
-  const seccionRef = useRef(null)
-  useRevelarSeccion(seccionRef, { elementos: ".tamanos-estilos, .tamano" })
   const [estilo, setEstilo] = useState(ESTILOS[0].id)
 
   return (
-    <section ref={seccionRef} className="clara" id="tamanos">
+    <section className="clara" id="tamanos">
       <div className="contenedor">
         <div className="cabecera">
           <div><span className="kicker">Elige tu formato</span><h2 className="h-xl">Tamaños</h2></div>

@@ -1,6 +1,4 @@
-import { useRef } from "react"
 import { openBalloonBot } from "../../utils/balloonbot"
-import { useRevelarSeccion } from "../../animacion/useRevelarSeccion"
 
 const ADICIONALES = [
   { nombre: "Catering", sub: "Mesas decoradas", texto: "Mesas de picoteo y dulces montadas con el mismo estilo que tu decoración.", foto: "/assets/images/servicios/catering.webp", alt: "Mesa de catering con embutidos, canapés y decoración", mensaje: "Me interesa el catering para mi evento" },
@@ -8,10 +6,8 @@ const ADICIONALES = [
 ]
 
 function AdicionalesInicio() {
-  const seccionRef = useRef(null)
-  useRevelarSeccion(seccionRef, { elementos: ".adicional" })
   return (
-    <section ref={seccionRef} className="carbon" id="adicionales">
+    <section className="carbon" id="adicionales">
       <div className="contenedor">
         <div className="cabecera">
           <div><span className="kicker">Complementa tu evento</span><h2 className="h-xl">Servicios adicionales</h2></div>
