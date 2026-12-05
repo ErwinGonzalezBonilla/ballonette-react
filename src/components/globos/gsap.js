@@ -1,11 +1,12 @@
-// GSAP y los plugins que usan los globos y las escenas de Tamaños, registrados una sola vez
+// GSAP y los plugins que usan los globos, las escenas de Tamaños y la galería, registrados una sola vez
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { Physics2DPlugin } from "gsap/Physics2DPlugin"
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin"
+import { Flip } from "gsap/Flip"
 import { useGSAP } from "@gsap/react"
 
-gsap.registerPlugin(useGSAP, ScrollTrigger, Physics2DPlugin, DrawSVGPlugin)
+gsap.registerPlugin(useGSAP, ScrollTrigger, Physics2DPlugin, DrawSVGPlugin, Flip)
 
 // Las fotos con loading="lazy" alargan la página al cargar y ScrollTrigger no se entera
 // (solo recalcula al cambiar el tamaño de la ventana). Se vigila el alto de la página
@@ -31,4 +32,4 @@ export const CONDICIONES = {
   reducido: "(prefers-reduced-motion: reduce)",
 }
 
-export { gsap, ScrollTrigger, useGSAP }
+export { gsap, ScrollTrigger, Flip, useGSAP }
