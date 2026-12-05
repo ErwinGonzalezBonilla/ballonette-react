@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react"
 import { useLocation, useNavigate } from "react-router-dom"
 import Redes from "./Redes"
+import GlobosPortada from "../globos/GlobosPortada"
 import { irASeccion } from "./irASeccion"
 import { openBalloonBot } from "../../utils/balloonbot"
 
@@ -34,6 +35,7 @@ function Portada() {
 
   return (
     <section className="hero" id="inicio" aria-label="Ballonette Eventos">
+      <GlobosPortada />
       <div className="contenedor hero__in">
         <div className="hero__foto" ref={fotoRef}>
           <img

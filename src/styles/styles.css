@@ -389,3 +389,31 @@ section{position:relative;padding:clamp(5rem,10vw,8rem) 0}
     font-size: 0.85rem;
     opacity: 0.6;
 }
+/* ========================= GLOBOS VIVOS ========================= */
+/* Portada: tres capas de profundidad. Solo se pueden pulsar los cuerpos de los globos. */
+.gv-portada{position:absolute;inset:0;pointer-events:none}
+.gv-capa{position:absolute;inset:0;will-change:transform}
+.gv-fondo,.gv-medio{z-index:0}            /* detrás de la foto y del texto */
+.gv-cerca{z-index:3}                      /* por delante, solo por los bordes */
+.gv-globo{position:absolute;left:0;top:0;opacity:0;visibility:hidden;will-change:transform}  /* GSAP los muestra (autoAlpha) */
+.gv-svg{display:block;width:var(--w);height:auto;overflow:visible}
+.gv-mece{transform-origin:50% 52%}
+.gv-cuerpo{pointer-events:auto;cursor:pointer}
+.gv-cerca .gv-cuerpo{pointer-events:none;cursor:default}
+.gv-fondo .gv-mece{opacity:.62}
+.gv-cerca .gv-mece{opacity:.85}
+.gv-fondo .gv-svg{filter:blur(1.6px)}
+.gv-cerca .gv-svg{filter:blur(7px)}
+@media (max-width:900px),(pointer:coarse){
+  .gv-solo-escritorio,.gv-cerca{display:none}
+  .gv-svg{width:calc(var(--w) * .8);filter:none!important}
+}
+
+/* Acompañantes en los márgenes laterales (solo si hay margen libre junto al contenido) */
+.gv-lados{position:fixed;inset:0;z-index:50;pointer-events:none;display:none}
+@media (min-width:1420px) and (pointer:fine){.gv-lados{display:block}}
+.gv-lado{position:absolute;left:0;top:0;will-change:transform}
+
+/* Confeti al explotar un globo */
+.gv-confeti{position:fixed;inset:0;z-index:1500;pointer-events:none;overflow:hidden}
+.gv-confeti i{position:absolute;left:0;top:0;display:block;border-radius:2px;will-change:transform}

@@ -17,6 +17,7 @@ import Login from "./pages/Login"
 import Admin from "./pages/Admin"
 import ProtectedRoute from "./components/ProtectedRoute"
 import BalloonBot from "./components/chatbot/BalloonBot"
+import GlobosAcompanan from "./components/globos/GlobosAcompanan"
 
 function Inicio() {
   return (
@@ -34,6 +35,7 @@ function Inicio() {
         <PanelRedes />
       </main>
       <Pie />
+      <GlobosAcompanan />
     </>
   )
 }
