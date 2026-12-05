@@ -144,8 +144,8 @@ section{position:relative;padding:clamp(5rem,10vw,8rem) 0}
 .mosaico{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;align-items:start}
 .mosaico__col{display:flex;flex-direction:column;gap:.85rem}
 .mosaico figure{margin:0;position:relative;overflow:hidden;border-radius:6px;background:var(--carbon);break-inside:avoid}
-.mosaico img{width:100%;height:auto;transition:transform .7s ease}
-.mosaico figure:hover img{transform:scale(1.04)}
+.mosaico img{width:100%;height:auto;transition:scale .7s ease}
+.mosaico figure:hover img{scale:1.04}
 .mosaico figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.4rem 1rem .9rem;background:linear-gradient(transparent,rgba(22,6,6,.85));font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;opacity:0;transition:opacity .3s}
 .mosaico figure:hover figcaption,.mosaico figure:focus-within figcaption{opacity:1}
 
@@ -432,3 +432,31 @@ section{position:relative;padding:clamp(5rem,10vw,8rem) 0}
 .tg-cota-txt text{font-size:20px;font-weight:500}
 .tg-cinta{fill:none;stroke-width:3;stroke-linecap:round}
 .tg-cinta-brillo{stroke-width:11;opacity:.45}
+
+/* ========================= GALERÍA CINEMATOGRÁFICA ========================= */
+.mosaico figcaption{z-index:1}
+.gal-abrir{position:absolute;inset:0;z-index:2;width:100%;border:0;padding:0;background:transparent;cursor:zoom-in}
+.gal-abrir:focus-visible{outline:2px solid var(--oro);outline-offset:-4px}
+/* Telón que se levanta para descubrir cada foto (solo con animaciones activas) */
+.gal-telon{display:none}
+.gal-cine .gal-telon{display:block;position:absolute;inset:0;z-index:3;pointer-events:none;background:var(--noche);box-shadow:inset 0 -2px 0 var(--oro);will-change:transform}
+.gal-cine .mosaico__col{will-change:transform}
+
+/* Visor de fotos */
+.gal-visor{position:fixed;inset:0;z-index:1400;display:flex;align-items:center;justify-content:center}
+.gal-visor__fondo{position:absolute;inset:0;background:rgba(14,4,4,.94)}
+.gal-visor__foto{position:relative;margin:0;display:flex;flex-direction:column;align-items:center;gap:1rem}
+.gal-visor__img{display:block;max-width:92vw;max-height:84vh;object-fit:contain;border-radius:6px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);cursor:zoom-out}
+.gal-visor__foto figcaption{font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--perla)}
+.gal-visor__foto figcaption span{color:var(--oro);margin-left:.8rem}
+.gal-visor button{position:absolute;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1px solid rgba(201,161,90,.6);background:rgba(22,6,6,.6);color:var(--perla);font:300 2rem/1 var(--texto);cursor:pointer;transition:background .2s,color .2s}
+.gal-visor button:hover{background:var(--oro);color:var(--noche)}
+.gal-visor__cerrar{top:20px;right:20px}
+.gal-visor__ant{left:20px;top:50%;margin-top:-26px}
+.gal-visor__sig{right:20px;top:50%;margin-top:-26px}
+@media (max-width:900px){
+  .gal-visor__flecha{top:auto;bottom:22px;margin-top:0}
+  .gal-visor__ant{left:calc(50% - 64px)}
+  .gal-visor__sig{right:calc(50% - 64px)}
+  .gal-visor__img{max-height:72vh}
+}
